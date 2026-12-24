@@ -22,4 +22,3 @@
 ## Team / Contributors
 - **Backend & Database:** [@Dilip-Kanipakam](https://github.com/Dilip-Kanipakam)
 - **Frontend:** [@Krishnanjali-coder](https://github.com/Krishnanjali-coder)
-
