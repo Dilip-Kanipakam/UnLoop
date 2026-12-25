@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabaseClient'
+import UnLoopLoader from '../components/UnLoopLoader'
+import './CommunityStories.css'
 
 const TITLE_MAX_LENGTH = 120
 const CONTENT_MAX_LENGTH = 5000
@@ -69,6 +71,7 @@ function CommunityStories() {
   const [reactionMessage, setReactionMessage] = useState(null)
   const [isTogglingReaction, setIsTogglingReaction] = useState(false)
   const [message, setMessage] = useState(null)
+  const [isComposerOpen, setIsComposerOpen] = useState(false)
   const [refreshVersion, setRefreshVersion] = useState(0)
   const [reactionRefreshVersion, setReactionRefreshVersion] = useState(0)
   const [form, setForm] = useState({
@@ -207,6 +210,19 @@ function CommunityStories() {
       isActive = false
     }
   }, [isCheckingAuth, reactionRefreshVersion, stories, user])
+
+  useEffect(() => {
+    if (!isComposerOpen) return undefined
+
+    function handleModalKeyDown(event) {
+      if (event.key === 'Escape' && !isPublishing) {
+        setIsComposerOpen(false)
+      }
+    }
+
+    window.addEventListener('keydown', handleModalKeyDown)
+    return () => window.removeEventListener('keydown', handleModalKeyDown)
+  }, [isComposerOpen, isPublishing])
 
   function updateForm(field, value) {
     setForm((currentForm) => ({ ...currentForm, [field]: value }))
@@ -347,6 +363,7 @@ function CommunityStories() {
         type: 'success',
         text: 'Your story has been shared with the community.'
       })
+      setIsComposerOpen(false)
       refreshStories()
     } catch {
       setMessage({
@@ -361,35 +378,13 @@ function CommunityStories() {
   if (isCheckingAuth) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#F6F2EC] px-5">
-        <p className="font-semibold text-[#687C70]" role="status">
-          Preparing your UnLoop space...
-        </p>
+        <UnLoopLoader />
       </div>
     )
   }
 
   return (
     <div className="min-h-screen bg-[#F6F2EC] text-[#493B32]">
-      <header className="border-b border-[#E9DED2] bg-white/80">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
-          <Link to="/dashboard" className="flex items-center gap-3 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#687C70]">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#493B32] text-2xl text-[#E9DED2]">
-              ⟲
-            </span>
-            <span>
-              <span className="block text-lg font-bold">UnLoop</span>
-              <span className="block text-xs text-[#806F60]">Your community</span>
-            </span>
-          </Link>
-          <Link
-            to="/dashboard"
-            className="rounded-full px-4 py-2 text-sm font-semibold text-[#687C70] transition hover:bg-[#E9EDE5]"
-          >
-            ← Dashboard
-          </Link>
-        </div>
-      </header>
-
       <main className="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-12">
         <section className="mb-8 rounded-[2rem] bg-[#493B32] px-6 py-9 text-white shadow-sm sm:px-10 sm:py-12">
           <p className="text-xs font-bold tracking-[3px] text-[#D9C5AD]">
@@ -403,103 +398,10 @@ function CommunityStories() {
           </p>
         </section>
 
-        <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-          <section className="rounded-3xl border border-[#E9DED2] bg-white p-6 shadow-sm sm:p-8">
-            <div className="mb-6">
-              <p className="text-xs font-bold tracking-[2px] text-[#89745E]">
-                YOUR VOICE MATTERS
-              </p>
-              <h2 className="mt-2 text-2xl font-bold">Publish a story</h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#806F60]">
-                Share a moment, a lesson, or a step forward. You choose whether
-                your story is anonymous.
-              </p>
-            </div>
-
-            <form onSubmit={handlePublish} className="space-y-5">
-              <p className="rounded-2xl bg-[#F6F2EC] p-4 text-xs leading-relaxed text-[#806F60]">
-                Keep yourself and others safe: don’t include full names, school
-                names, addresses, phone numbers, or other identifying details.
-                In-app story reporting is not available yet; if something feels
-                unsafe, speak with a trusted adult.
-              </p>
-              <div>
-                <label htmlFor="story-title" className="mb-2 block text-sm font-semibold">
-                  Story title
-                </label>
-                <input
-                  id="story-title"
-                  type="text"
-                  value={form.title}
-                  onChange={(event) => updateForm('title', event.target.value)}
-                  maxLength={TITLE_MAX_LENGTH}
-                  placeholder="Give your story a title"
-                  required
-                  className="w-full rounded-xl border border-[#E5DCD1] bg-[#FAF8F4] px-4 py-3 text-[#493B32] outline-none transition placeholder:text-[#A09284] focus:border-[#687C70] focus:ring-2 focus:ring-[#687C70]/20"
-                />
-                <p className="mt-1 text-right text-xs text-[#89745E]">
-                  {form.title.length}/{TITLE_MAX_LENGTH}
-                </p>
-              </div>
-
-              <div>
-                <label htmlFor="story-content" className="mb-2 block text-sm font-semibold">
-                  Your story
-                </label>
-                <textarea
-                  id="story-content"
-                  value={form.content}
-                  onChange={(event) => updateForm('content', event.target.value)}
-                  maxLength={CONTENT_MAX_LENGTH}
-                  placeholder="What would you like the community to know?"
-                  rows={8}
-                  required
-                  className="w-full resize-y rounded-xl border border-[#E5DCD1] bg-[#FAF8F4] px-4 py-3 text-[#493B32] outline-none transition placeholder:text-[#A09284] focus:border-[#687C70] focus:ring-2 focus:ring-[#687C70]/20"
-                />
-                <p className="mt-1 text-right text-xs text-[#89745E]">
-                  {form.content.length}/{CONTENT_MAX_LENGTH}
-                </p>
-              </div>
-
-              <label className="flex cursor-pointer items-start gap-3 rounded-2xl bg-[#F6F2EC] p-4">
-                <input
-                  type="checkbox"
-                  checked={form.isAnonymous}
-                  onChange={(event) => updateForm('isAnonymous', event.target.checked)}
-                  className="mt-1 h-4 w-4 accent-[#687C70]"
-                />
-                <span>
-                  <span className="block text-sm font-semibold">Share anonymously</span>
-                  <span className="mt-1 block text-xs leading-relaxed text-[#806F60]">
-                    Your name won’t be shown with this story.
-                  </span>
-                </span>
-              </label>
-
-              {message && (
-                <p
-                  role="status"
-                  className={`rounded-xl p-3 text-sm ${
-                    message.type === 'success'
-                      ? 'bg-[#E9EDE5] text-[#526456]'
-                      : 'bg-[#F8E8E3] text-[#934C3D]'
-                  }`}
-                >
-                  {message.text}
-                </p>
-              )}
-
-              <button
-                type="submit"
-                disabled={isPublishing}
-                className="w-full rounded-xl bg-[#687C70] px-5 py-3.5 font-bold text-white shadow-sm transition hover:bg-[#526456] disabled:cursor-not-allowed disabled:opacity-60"
-              >
-                {isPublishing ? 'Publishing...' : 'Publish story'}
-              </button>
-            </form>
-          </section>
-
-          <section aria-labelledby="community-feed-heading">
+        <section
+          aria-labelledby="community-feed-heading"
+          className="community-story-feed"
+        >
             <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
               <div>
                 <p className="text-xs font-bold tracking-[2px] text-[#89745E]">
@@ -509,14 +411,28 @@ function CommunityStories() {
                   Community feed
                 </h2>
               </div>
-              <button
-                type="button"
-                onClick={refreshStories}
-                disabled={isLoading}
-                className="rounded-full border border-[#D8CBBE] bg-white px-4 py-2 text-sm font-semibold text-[#526456] transition hover:bg-[#E9EDE5] disabled:cursor-not-allowed disabled:opacity-60"
-              >
-                {isLoading ? 'Refreshing...' : '↻ Refresh'}
-              </button>
+              <div className="community-story-feed-actions">
+                <button
+                  type="button"
+                  onClick={refreshStories}
+                  disabled={isLoading}
+                  className="rounded-full border border-[#D8CBBE] bg-white px-4 py-2 text-sm font-semibold text-[#526456] transition hover:bg-[#E9EDE5] disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  {isLoading ? 'Refreshing...' : '↻ Refresh'}
+                </button>
+                <button
+                  type="button"
+                  className="community-story-compose-button"
+                  aria-haspopup="dialog"
+                  onClick={() => {
+                    setMessage(null)
+                    setIsComposerOpen(true)
+                  }}
+                >
+                  <span aria-hidden="true">+</span>
+                  New Story
+                </button>
+              </div>
             </div>
 
             {reactionError && (
@@ -655,8 +571,152 @@ function CommunityStories() {
                 ))}
               </div>
             )}
-          </section>
-        </div>
+        </section>
+
+        {isComposerOpen && (
+          <div
+            className="community-story-modal-backdrop"
+            onClick={(event) => {
+              if (event.target === event.currentTarget && !isPublishing) {
+                setIsComposerOpen(false)
+              }
+            }}
+          >
+            <section
+              className="community-story-modal-card"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="community-story-modal-title"
+            >
+              <header className="community-story-modal-header">
+                <div>
+                  <p className="text-xs font-bold tracking-[2px] text-[#89745E]">
+                    YOUR VOICE MATTERS
+                  </p>
+                  <h2
+                    id="community-story-modal-title"
+                    className="mt-2 text-2xl font-bold"
+                  >
+                    Publish a story
+                  </h2>
+                </div>
+                <button
+                  type="button"
+                  className="community-story-modal-close"
+                  aria-label="Close story composer"
+                  disabled={isPublishing}
+                  onClick={() => setIsComposerOpen(false)}
+                >
+                  ×
+                </button>
+              </header>
+
+              <div className="community-story-modal-content">
+                <p className="mb-6 text-sm leading-relaxed text-[#806F60]">
+                  Share a moment, a lesson, or a step forward. You choose
+                  whether your story is anonymous.
+                </p>
+
+                <form onSubmit={handlePublish} className="space-y-5">
+                  <p className="rounded-2xl bg-[#F6F2EC] p-4 text-xs leading-relaxed text-[#806F60]">
+                    Keep yourself and others safe: don’t include full names,
+                    school names, addresses, phone numbers, or other identifying
+                    details. In-app story reporting is not available yet; if
+                    something feels unsafe, speak with a trusted adult.
+                  </p>
+                  <div>
+                    <label
+                      htmlFor="story-title"
+                      className="mb-2 block text-sm font-semibold"
+                    >
+                      Story title
+                    </label>
+                    <input
+                      id="story-title"
+                      type="text"
+                      value={form.title}
+                      onChange={(event) =>
+                        updateForm('title', event.target.value)
+                      }
+                      maxLength={TITLE_MAX_LENGTH}
+                      placeholder="Give your story a title"
+                      required
+                      autoFocus
+                      className="w-full rounded-xl border border-[#E5DCD1] bg-[#FAF8F4] px-4 py-3 text-[#493B32] outline-none transition placeholder:text-[#A09284] focus:border-[#687C70] focus:ring-2 focus:ring-[#687C70]/20"
+                    />
+                    <p className="mt-1 text-right text-xs text-[#89745E]">
+                      {form.title.length}/{TITLE_MAX_LENGTH}
+                    </p>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="story-content"
+                      className="mb-2 block text-sm font-semibold"
+                    >
+                      Your story
+                    </label>
+                    <textarea
+                      id="story-content"
+                      value={form.content}
+                      onChange={(event) =>
+                        updateForm('content', event.target.value)
+                      }
+                      maxLength={CONTENT_MAX_LENGTH}
+                      placeholder="What would you like the community to know?"
+                      rows={8}
+                      required
+                      className="w-full resize-y rounded-xl border border-[#E5DCD1] bg-[#FAF8F4] px-4 py-3 text-[#493B32] outline-none transition placeholder:text-[#A09284] focus:border-[#687C70] focus:ring-2 focus:ring-[#687C70]/20"
+                    />
+                    <p className="mt-1 text-right text-xs text-[#89745E]">
+                      {form.content.length}/{CONTENT_MAX_LENGTH}
+                    </p>
+                  </div>
+
+                  <label className="flex cursor-pointer items-start gap-3 rounded-2xl bg-[#F6F2EC] p-4">
+                    <input
+                      type="checkbox"
+                      checked={form.isAnonymous}
+                      onChange={(event) =>
+                        updateForm('isAnonymous', event.target.checked)
+                      }
+                      className="mt-1 h-4 w-4 accent-[#687C70]"
+                    />
+                    <span>
+                      <span className="block text-sm font-semibold">
+                        Share anonymously
+                      </span>
+                      <span className="mt-1 block text-xs leading-relaxed text-[#806F60]">
+                        Your name won’t be shown with this story.
+                      </span>
+                    </span>
+                  </label>
+
+                  {message && (
+                    <p
+                      role="status"
+                      className={`rounded-xl p-3 text-sm ${
+                        message.type === 'success'
+                          ? 'bg-[#E9EDE5] text-[#526456]'
+                          : 'bg-[#F8E8E3] text-[#934C3D]'
+                      }`}
+                    >
+                      {message.text}
+                    </p>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={isPublishing}
+                    className="w-full rounded-xl bg-[#687C70] px-5 py-3.5 font-bold text-white shadow-sm transition hover:bg-[#526456] disabled:cursor-not-allowed disabled:opacity-60"
+                  >
+                    {isPublishing ? 'Publishing...' : 'Publish story'}
+                  </button>
+                </form>
+              </div>
+            </section>
+          </div>
+        )}
       </main>
     </div>
   )

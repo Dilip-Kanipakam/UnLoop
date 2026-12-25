@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabaseClient'
 import ModulePage from '../components/ModulePage'
+import UnLoopLoader from '../components/UnLoopLoader'
 
 function formatDate(value) {
   if (!value) return ''
@@ -368,9 +369,7 @@ function BuddyGroups() {
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#F6F2EC]">
-        <p className="font-semibold text-[#687C70]" role="status">
-          Finding your community...
-        </p>
+        <UnLoopLoader />
       </div>
     )
   }

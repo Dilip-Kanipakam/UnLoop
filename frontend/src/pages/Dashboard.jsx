@@ -1,7 +1,9 @@
 
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabaseClient'
+import ActivityHeatmap from '../components/ActivityHeatmap'
+import UnLoopLoader from '../components/UnLoopLoader'
 
 function getTodayDate() {
   const date = new Date()
@@ -121,20 +123,6 @@ async function fetchDashboardData(userId) {
   }
 }
 
-const menuItems = [
-  { icon: '⌂', label: 'Dashboard', path: '/dashboard' },
-  { icon: '♡', label: 'Daily Check-in', path: '/daily-checkin' },
-  { icon: '◷', label: 'My Progress', path: '/my-progress' },
-  { icon: '▤', label: 'Community Stories', path: '/community-stories' },
-  { icon: '♧', label: 'Personal Connections', path: '/connections' },
-  { icon: '◌', label: 'Buddy Groups', path: '/buddy-groups' },
-  { icon: '✧', label: 'Challenges', path: '#daily-missions' },
-  { icon: '↗', label: 'Prevention Simulator', path: '/prevention-simulator' },
-  { icon: '✦', label: 'Recommendations', path: '/recommendations' },
-  { icon: '♡', label: 'Trusted Resources', path: '/trusted-resources' },
-  { icon: '⚙', label: 'Settings', path: '/settings' }
-]
-
 const quickActions = [
   {
     icon: '♡',
@@ -171,6 +159,7 @@ const quickActions = [
 ]
 
 function Dashboard() {
+  const [authUser, setAuthUser] = useState(null)
   const [userName, setUserName] = useState('')
   const [userId, setUserId] = useState('')
   const [dashboardData, setDashboardData] = useState({
@@ -186,6 +175,7 @@ function Dashboard() {
   const [completingMissionId, setCompletingMissionId] = useState(null)
   const [message, setMessage] = useState(null)
   const [refreshVersion, setRefreshVersion] = useState(0)
+  const location = useLocation()
   const navigate = useNavigate()
 
   useEffect(() => {
@@ -205,6 +195,7 @@ function Dashboard() {
           return
         }
 
+        setAuthUser(user)
         const data = await fetchDashboardData(user.id)
         if (!isActive) return
 
@@ -243,18 +234,13 @@ function Dashboard() {
     }
   }, [navigate, refreshVersion])
 
-  async function handleLogout() {
-    const { error } = await supabase.auth.signOut()
-
-    if (error) {
-      setMessage({
-        type: 'error',
-        text: 'Unable to log out. Please try again.'
-      })
-    } else {
-      navigate('/login', { replace: true })
+  useEffect(() => {
+    if (location.hash === '#daily-missions' && !loading) {
+      document
+        .getElementById('daily-missions')
+        ?.scrollIntoView({ behavior: 'smooth' })
     }
-  }
+  }, [location.hash, loading])
 
   async function handleCompleteMission(mission) {
     if (!userId || completingMissionId) return
@@ -386,77 +372,25 @@ function Dashboard() {
   ]
     .sort((first, second) => new Date(second.sortDate) - new Date(first.sortDate))
     .slice(0, 6)
+  const displayName =
+    authUser?.user_metadata?.full_name?.trim() ||
+    authUser?.user_metadata?.username?.trim() ||
+    authUser?.email?.trim() ||
+    'U'
+  const avatarInitial = displayName.charAt(0).toUpperCase()
 
   if (loading) {
     return (
       <div className="min-h-screen bg-[#F6F2EC] flex items-center justify-center">
-        <p className="text-[#687C70] font-semibold animate-pulse">
-          Preparing your UnLoop space...
-        </p>
+        <UnLoopLoader />
       </div>
     )
   }
 
   return (
     <div className="min-h-screen bg-[#F6F2EC] text-[#493B32]">
-
-      {/* SIDEBAR */}
-      <aside className="flex w-full shrink-0 flex-col bg-[#493B32] px-5 py-7 text-white md:fixed md:inset-y-0 md:left-0 md:h-screen md:w-[255px] md:overflow-hidden">
-
-        <div className="mb-10 shrink-0 text-center">
-          <div className="text-5xl text-[#E9DED2] mb-2">⟲</div>
-          <h1 className="text-3xl font-bold tracking-wide">UnLoop</h1>
-          <p className="text-sm text-[#E9DED2] mt-1">
-            Break the Cycle. Build Your Future.
-          </p>
-        </div>
-
-        <div className="mb-7 shrink-0 border-t border-white/20" />
-
-        <p className="mb-5 shrink-0 px-2 text-xs tracking-[3px] text-[#D9C5AD]">
-          MAIN MENU
-        </p>
-
-        <nav className="flex min-h-0 max-h-[45vh] flex-1 flex-col gap-2 overflow-x-hidden overflow-y-auto overscroll-contain md:max-h-none">
-          {menuItems.map((item, index) => (
-            <button
-              key={item.label}
-              onClick={() => {
-                if (item.path === '#daily-missions') {
-                  document
-                    .getElementById('daily-missions')
-                    ?.scrollIntoView({ behavior: 'smooth' })
-                } else {
-                  navigate(item.path)
-                }
-              }}
-              className={`flex w-full shrink-0 items-center gap-4 rounded-2xl px-4 py-3 text-left text-sm transition ${
-                index === 0
-                  ? 'bg-[#F6EBDD] text-[#493B32] shadow-md'
-                  : 'text-[#F5EBDD] hover:bg-white/10'
-              }`}
-            >
-              <span className="shrink-0 text-2xl">{item.icon}</span>
-              <span className="min-w-0 whitespace-normal break-words font-medium">
-                {item.label}
-              </span>
-            </button>
-          ))}
-        </nav>
-
-        <div className="mt-auto flex shrink-0 flex-col">
-          <button
-            onClick={handleLogout}
-            className="w-full border border-[#B99C7D] rounded-2xl py-3 hover:bg-white/10 transition"
-          >
-            ↪ &nbsp; Log out
-          </button>
-
-        </div>
-      </aside>
-
       {/* MAIN CONTENT */}
-      <main className="min-w-0 px-5 py-7 sm:px-8 lg:px-10 lg:py-9 md:ml-[255px]">
+      <main className="min-w-0 px-5 py-7 sm:px-8 lg:px-10 lg:py-9">
 
         {/* TOP GREETING */}
         <header className="flex justify-between items-center mb-8">
@@ -472,9 +406,15 @@ function Dashboard() {
             </p>
           </div>
 
-          <div className="w-12 h-12 rounded-full bg-[#493B32] text-white flex items-center justify-center text-xl font-bold">
-            {userName.charAt(0).toUpperCase()}
-          </div>
+          <button
+            type="button"
+            onClick={() => navigate('/settings')}
+            title="Go to Settings"
+            aria-label="Open profile settings"
+            className="w-12 h-12 rounded-full bg-[#493B32] text-white flex items-center justify-center text-xl font-bold cursor-pointer transition-transform hover:scale-[1.06] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#687C70]"
+          >
+            {avatarInitial}
+          </button>
         </header>
 
         {dashboardErrors.profile && (
@@ -591,6 +531,11 @@ function Dashboard() {
             </div>
           </div>
         </section>
+
+        <ActivityHeatmap
+          userId={userId}
+          checkins={dashboardData.checkins}
+        />
 
         {/* QUICK ACTIONS */}
         <section className="mt-8">
@@ -721,7 +666,7 @@ function Dashboard() {
 
         {/* BADGES AND RECENT ACTIVITY */}
         <section className="mt-8 grid gap-8 xl:grid-cols-2">
-          <div className="rounded-3xl border border-[#E9DED2] bg-white/80 p-6 shadow-sm sm:p-8">
+          <div className="dashboard-achievements-panel rounded-3xl border border-[#E9DED2] bg-white/80 p-6 shadow-sm sm:p-8">
             <div className="mb-5">
               <p className="text-xs font-bold tracking-[3px] text-[#89745E]">
                 MILESTONES
@@ -901,16 +846,6 @@ function Dashboard() {
             </button>
           </div>
         )}
-
-        {/* MOBILE LOGOUT */}
-        <div className="md:hidden pb-5">
-          <button
-            onClick={handleLogout}
-            className="w-full bg-[#493B32] text-white rounded-2xl py-3"
-          >
-            ↪ Log out
-          </button>
-        </div>
 
       </main>
     </div>

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabaseClient'
 import ModulePage from '../components/ModulePage'
+import UnLoopLoader from '../components/UnLoopLoader'
 
 function formatAccountDate(value) {
   if (!value) return 'Unavailable'
@@ -18,6 +19,7 @@ function Settings() {
   const [user, setUser] = useState(null)
   const [fullName, setFullName] = useState('')
   const [username, setUsername] = useState('')
+  const [bio, setBio] = useState('')
   const [profileName, setProfileName] = useState('')
   const [isLoading, setIsLoading] = useState(true)
   const [isSaving, setIsSaving] = useState(false)
@@ -25,6 +27,10 @@ function Settings() {
   const [message, setMessage] = useState(null)
   const [loadError, setLoadError] = useState('')
   const navigate = useNavigate()
+  const savedBio =
+    typeof user?.user_metadata?.bio === 'string'
+      ? user.user_metadata.bio.trim()
+      : ''
 
   useEffect(() => {
     let isActive = true
@@ -55,6 +61,7 @@ function Settings() {
         setFullName(savedName)
         setProfileName(savedName)
         setUsername(metadata.username || '')
+        setBio(typeof metadata.bio === 'string' ? metadata.bio : '')
         if (profileError) {
           setLoadError(
             'Your profile name could not be loaded from your profile record. You can still update the name saved with your account.'
@@ -81,10 +88,19 @@ function Settings() {
 
     const nextName = fullName.trim()
     const nextUsername = username.trim()
+    const nextBio = bio.trim()
     if (!nextName || !nextUsername) {
       setMessage({
         type: 'error',
         text: 'Enter both your name and username before saving.'
+      })
+      return
+    }
+
+    if (nextBio.length > 250) {
+      setMessage({
+        type: 'error',
+        text: 'Your bio must be 250 characters or fewer.'
       })
       return
     }
@@ -96,7 +112,8 @@ function Settings() {
         data: {
           ...(user.user_metadata || {}),
           full_name: nextName,
-          username: nextUsername
+          username: nextUsername,
+          bio: nextBio
         }
       })
 
@@ -150,9 +167,7 @@ function Settings() {
   if (isLoading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#F6F2EC]">
-        <p className="font-semibold text-[#687C70]" role="status">
-          Loading your account settings...
-        </p>
+        <UnLoopLoader />
       </div>
     )
   }
@@ -216,6 +231,23 @@ function Settings() {
                 className="w-full rounded-xl border border-[#E5DCD1] bg-[#FAF8F4] px-4 py-3 outline-none transition focus:border-[#687C70] focus:ring-2 focus:ring-[#687C70]/20"
               />
             </div>
+            <div>
+              <label htmlFor="settings-bio" className="mb-2 block text-sm font-semibold">
+                Bio
+              </label>
+              <textarea
+                id="settings-bio"
+                value={bio}
+                onChange={(event) => setBio(event.target.value)}
+                rows={3}
+                maxLength={250}
+                placeholder="Tell the community a little about yourself..."
+                className="w-full resize-y rounded-xl border border-[#E5DCD1] bg-[#FAF8F4] px-4 py-3 outline-none transition placeholder:text-[#A09284] focus:border-[#687C70] focus:ring-2 focus:ring-[#687C70]/20"
+              />
+              <p className="mt-1 text-right text-xs text-[#89745E]">
+                {bio.length}/250
+              </p>
+            </div>
             <button
               type="submit"
               disabled={isSaving}
@@ -226,8 +258,8 @@ function Settings() {
           </form>
         </section>
 
-        <aside className="space-y-5">
-          <section className="rounded-3xl border border-[#E9DED2] bg-white p-6 shadow-sm">
+        <aside className="settings-side-column">
+          <section className="settings-side-card rounded-3xl border border-[#E9DED2] bg-white p-6 shadow-sm">
             <h2 className="text-lg font-bold">Account information</h2>
             <dl className="mt-4 space-y-4 text-sm">
               <div>
@@ -244,9 +276,15 @@ function Settings() {
                   <dd className="mt-1 font-semibold">{profileName}</dd>
                 </div>
               )}
+              <div>
+                <dt className="text-[#89745E]">Bio</dt>
+                <dd className="mt-1 whitespace-pre-wrap break-words font-semibold">
+                  {savedBio || 'Not added yet'}
+                </dd>
+              </div>
             </dl>
           </section>
-          <section className="rounded-3xl border border-[#E9DED2] bg-[#F5EEE4] p-6">
+          <section className="settings-side-card rounded-3xl border border-[#E9DED2] bg-[#F5EEE4] p-6">
             <h2 className="text-lg font-bold">Sign out safely</h2>
             <p className="mt-2 text-sm leading-relaxed text-[#66574B]">
               Signing out removes this session from the current browser.

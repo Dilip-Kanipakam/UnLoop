@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabaseClient'
 import ModulePage from '../components/ModulePage'
+import UnLoopLoader from '../components/UnLoopLoader'
 
 const scenarios = [
   {
@@ -190,9 +191,7 @@ function PreventionSimulator() {
   if (isCheckingAuth) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#F6F2EC]">
-        <p className="font-semibold text-[#687C70]" role="status">
-          Preparing your practice space...
-        </p>
+        <UnLoopLoader />
       </div>
     )
   }

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabaseClient'
 import ModulePage from '../components/ModulePage'
+import UnLoopLoader from '../components/UnLoopLoader'
 
 function getLocalDate() {
   const date = new Date()
@@ -114,9 +115,7 @@ function Recommendations() {
   if (isLoading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#F6F2EC]">
-        <p className="font-semibold text-[#687C70]" role="status">
-          Finding a few ideas for you...
-        </p>
+        <UnLoopLoader />
       </div>
     )
   }

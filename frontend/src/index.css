@@ -1,1 +1,811 @@
 @import "tailwindcss";
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+body {
+  background: #f6f2ec;
+  color-scheme: light;
+}
+
+#root:has(> div > aside) {
+  position: relative;
+  isolation: isolate;
+}
+
+#root:has(> div > aside)::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse at 12% 18%,
+      rgba(104, 124, 112, 0.11),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 82% 24%,
+      rgba(217, 197, 173, 0.18),
+      transparent 42%
+    ),
+    radial-gradient(
+      ellipse at 56% 88%,
+      rgba(164, 119, 72, 0.08),
+      transparent 40%
+    );
+  content: '';
+  pointer-events: none;
+}
+
+#root:has(> div > aside) > div[class*="h-screen"][class*="overflow-hidden"] {
+  background-color: rgba(250, 246, 240, 0.78);
+}
+
+#root:has(> div > aside) main [class*="min-h-screen"][class*="bg-[#F6F2EC]"] {
+  background-color: transparent;
+}
+
+#root:has(> div > aside) > div > aside {
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: rgba(58, 42, 34, 0.88);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+#root:has(> div > aside) aside nav a[aria-current='page'] {
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  background-color: rgba(255, 248, 240, 0.92);
+  box-shadow: 0 6px 20px rgba(30, 22, 18, 0.16);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+#root:has(> div > aside) aside > nav {
+  padding-right: 6px;
+  scrollbar-color: rgba(255, 248, 240, 0.25) transparent;
+  scrollbar-width: thin;
+}
+
+#root:has(> div > aside) aside > nav::-webkit-scrollbar {
+  width: 6px;
+}
+
+#root:has(> div > aside) aside > nav::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+#root:has(> div > aside) aside > nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#root:has(> div > aside) aside > nav::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(255, 248, 240, 0.22);
+}
+
+#root:has(> div > aside) aside > nav::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 248, 240, 0.4);
+}
+
+#root:has(> div > aside) > div > main {
+  scrollbar-color: rgba(74, 57, 46, 0.2) transparent;
+  scrollbar-width: thin;
+}
+
+#root:has(> div > aside) > div > main::-webkit-scrollbar {
+  width: 8px;
+}
+
+#root:has(> div > aside) > div > main::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+#root:has(> div > aside) > div > main::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#root:has(> div > aside) > div > main::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(74, 57, 46, 0.2);
+}
+
+#root:has(> div > aside) > div > main::-webkit-scrollbar-thumb:hover {
+  background: rgba(74, 57, 46, 0.38);
+}
+
+#root:has(> div > aside) main
+  :is(section, article)[class*="rounded-"]:not([class*="text-white"]):not(
+    [role='alert']
+  ):not([role='status']),
+#root:has(> div > aside) main
+  div[class*="rounded-"][class*="p-"]:not([class*="text-white"]):not(
+    [role='alert']
+  ):not([role='status']),
+#root:has(> div > aside) main
+  li[class*="rounded-"][class*="bg-white"]:not([class*="text-white"]),
+#root:has(> div > aside) main
+  a[class*="rounded-"][class*="bg-white"]:not([class*="text-white"]) {
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  background-color: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 8px 32px rgba(60, 45, 35, 0.08);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+#root:has(> div > aside) main
+  :is(input:not([type='checkbox']):not([type='radio']), textarea, select) {
+  border-color: rgba(60, 45, 35, 0.12);
+  background-color: rgba(255, 255, 255, 0.5);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+#root:has(> div > aside) main
+  :is(input:not([type='checkbox']):not([type='radio']), textarea, select):focus {
+  background-color: rgba(255, 255, 255, 0.72);
+}
+
+#root:has(> div > aside) main
+  button:not([class*="bg-[#687C70]"]):not([class*="bg-[#493B32]"]):not(
+    [aria-pressed='true']
+  ) {
+  border-color: rgba(60, 45, 35, 0.12);
+  background-color: rgba(255, 255, 255, 0.5);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+#root:has(> div > aside) main
+  button:not([class*="bg-[#687C70]"]):not([class*="bg-[#493B32]"]):not(
+    [aria-pressed='true']
+  ):hover {
+  background-color: rgba(255, 255, 255, 0.72);
+}
+
+.unloop-buddy-launcher {
+  position: fixed;
+  z-index: 1200;
+  display: grid;
+  width: 64px;
+  height: 64px;
+  place-items: center;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 50%;
+  background: rgba(255, 248, 240, 0.92);
+  box-shadow: 0 8px 24px rgba(60, 45, 35, 0.24);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 180ms ease;
+}
+
+.unloop-buddy-launcher:hover {
+  transform: scale(1.05);
+}
+
+.unloop-buddy-launcher:active {
+  cursor: grabbing;
+  transform: scale(0.95);
+}
+
+.unloop-buddy-launcher:focus-visible,
+.unloop-buddy-close:focus-visible,
+.unloop-buddy-chat button:focus-visible,
+.unloop-buddy-chat input:focus-visible {
+  outline: 3px solid rgba(104, 124, 112, 0.55);
+  outline-offset: 2px;
+}
+
+.unloop-buddy-launcher img {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  animation: unloop-buddy-float 3s ease-in-out infinite;
+  filter: drop-shadow(0 3px 5px rgba(60, 45, 35, 0.18));
+}
+
+.unloop-buddy-chat {
+  position: fixed;
+  z-index: 1199;
+  display: flex;
+  height: min(440px, calc(100vh - 24px));
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 24px;
+  background: rgba(250, 246, 240, 0.94);
+  box-shadow: 0 16px 48px rgba(60, 45, 35, 0.22);
+  color: #493b32;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.85) translateY(8px);
+  transition:
+    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.2s ease;
+}
+
+.unloop-buddy-chat.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1) translateY(0);
+}
+
+.unloop-buddy-chat-header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  background: rgba(73, 59, 50, 0.94);
+  color: #fff8f0;
+}
+
+.unloop-buddy-chat-title {
+  margin: 0;
+  font-weight: 700;
+}
+
+.unloop-buddy-chat-subtitle {
+  margin: 3px 0 0;
+  color: #e9ded2;
+  font-size: 0.75rem;
+}
+
+.unloop-buddy-close {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 50%;
+  background: transparent;
+  color: #fff8f0;
+  cursor: pointer;
+  font-size: 1.25rem;
+  transition: background-color 160ms ease;
+}
+
+.unloop-buddy-close:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.unloop-buddy-messages {
+  display: flex;
+  min-height: 120px;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+.unloop-buddy-message {
+  max-width: 88%;
+  margin: 0;
+  padding: 10px 13px;
+  border: 1px solid rgba(73, 59, 50, 0.06);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.78);
+  color: #493b32;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.unloop-buddy-message-user {
+  align-self: flex-end;
+  border-color: rgba(104, 124, 112, 0.24);
+  background: rgba(233, 237, 229, 0.9);
+}
+
+.unloop-buddy-typing {
+  position: relative;
+  align-self: flex-start;
+  width: max-content;
+  margin: 0 0 8px 5px;
+  padding: 10px 14px;
+  border: 1px solid rgba(73, 59, 50, 0.06);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 4px 12px rgba(60, 45, 35, 0.08);
+}
+
+.unloop-buddy-typing::before,
+.unloop-buddy-typing::after {
+  position: absolute;
+  border: 1px solid rgba(73, 59, 50, 0.06);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.78);
+  content: '';
+}
+
+.unloop-buddy-typing::before {
+  bottom: -4px;
+  left: 9px;
+  width: 8px;
+  height: 8px;
+}
+
+.unloop-buddy-typing::after {
+  bottom: -9px;
+  left: 3px;
+  width: 5px;
+  height: 5px;
+}
+
+.unloop-buddy-typing-dots {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.unloop-buddy-typing-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8a796c;
+  animation: unloop-buddy-typing-pulse 0.9s ease-in-out infinite;
+}
+
+.unloop-buddy-typing-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.unloop-buddy-typing-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes unloop-buddy-typing-pulse {
+  0%,
+  60%,
+  100% {
+    background: #8a796c;
+    opacity: 0.35;
+    transform: translateY(0) scale(0.9);
+  }
+
+  30% {
+    background: #4a392e;
+    opacity: 1;
+    transform: translateY(-2px) scale(1);
+  }
+}
+
+.unloop-buddy-error {
+  margin: 0 16px 8px;
+  color: #934c3d;
+  font-size: 0.8rem;
+}
+
+.unloop-buddy-quick-replies {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 16px 12px;
+}
+
+.unloop-buddy-quick-replies button {
+  padding: 6px 9px;
+  border: 1px solid rgba(73, 59, 50, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.58);
+  color: #493b32;
+  cursor: pointer;
+  font-size: 0.72rem;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.unloop-buddy-quick-replies button:hover:not(:disabled) {
+  border-color: rgba(104, 124, 112, 0.35);
+  background: rgba(233, 237, 229, 0.85);
+}
+
+.unloop-buddy-quick-replies button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.unloop-buddy-form {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+  padding: 12px 14px 14px;
+  border-top: 1px solid rgba(73, 59, 50, 0.1);
+}
+
+.unloop-buddy-form input {
+  min-width: 0;
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid rgba(60, 45, 35, 0.14);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.72);
+  color: #493b32;
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+.unloop-buddy-form input::placeholder {
+  color: #806f60;
+}
+
+.unloop-buddy-form button {
+  flex-shrink: 0;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 12px;
+  background: #687c70;
+  color: white;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  transition: background-color 160ms ease;
+}
+
+.unloop-buddy-form button:hover:not(:disabled) {
+  background: #526456;
+}
+
+.unloop-buddy-form button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+@keyframes unloop-buddy-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .unloop-buddy-launcher img {
+    animation: none;
+  }
+
+  .unloop-buddy-launcher,
+  .unloop-buddy-chat {
+    transition: none;
+  }
+
+  .unloop-buddy-typing-dots span {
+    animation: none;
+  }
+}
+
+#root:has(> div > aside) main aside.settings-side-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+#root:has(> div > aside) main
+  aside.settings-side-column
+  > section.settings-side-card {
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 8px 32px rgba(60, 45, 35, 0.08);
+  color: #493b32;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #root:has(> div > aside) main
+    :is(
+      section[class*='rounded-'],
+      article[class*='rounded-'],
+      div[class*='rounded-'][class*='p-'],
+      li[class*='rounded-'][class*='bg-white'],
+      a[class*='rounded-'][class*='bg-white'],
+      button[class*='rounded-2xl'][class*='p-5'],
+      button[class*='rounded-3xl'][class*='p-5'],
+      .activity-heatmap-card
+    ):not(
+      [class*='text-white'],
+      [class*='relative'],
+      [class*='modal'],
+      [class*='min-h-screen'],
+      [role='alert'],
+      [role='status'],
+      [disabled],
+      [aria-pressed],
+      :has(input:focus, textarea:focus, select:focus),
+      :has(
+        > article[class*='rounded-']:hover,
+        > div[class*='rounded-'][class*='p-']:hover,
+        > li[class*='rounded-']:hover,
+        > ul > li[class*='rounded-']:hover,
+        > a[class*='rounded-']:hover,
+        > button[class*='rounded-']:hover,
+        > div[class*='grid']
+          > :is(div, article, li, a, button)[class*='rounded-']:hover
+      ),
+      .dashboard-achievements-panel
+        > div[class*='space-y']
+        > article[class*='rounded-']
+    ),
+  #root:has(> div > aside) main
+    :is(
+      section[class*='rounded-'],
+      article[class*='rounded-'],
+      div[class*='rounded-'][class*='p-'],
+      li[class*='rounded-'][class*='bg-white'],
+      a[class*='rounded-'][class*='bg-white'],
+      button[class*='rounded-2xl'][class*='p-5'],
+      button[class*='rounded-3xl'][class*='p-5'],
+      .activity-heatmap-card
+    ):not(
+      [class*='text-white'],
+      [class*='relative'],
+      [class*='modal'],
+      [class*='min-h-screen'],
+      [role='alert'],
+      [role='status'],
+      [disabled],
+      [aria-pressed],
+      :has(input:focus, textarea:focus, select:focus),
+      :has(
+        > article[class*='rounded-']:hover,
+        > div[class*='rounded-'][class*='p-']:hover,
+        > li[class*='rounded-']:hover,
+        > ul > li[class*='rounded-']:hover,
+        > a[class*='rounded-']:hover,
+        > button[class*='rounded-']:hover,
+        > div[class*='grid']
+          > :is(div, article, li, a, button)[class*='rounded-']:hover
+      ),
+      .dashboard-achievements-panel
+        > div[class*='space-y']
+        > article[class*='rounded-']
+    ):hover {
+    transition:
+      transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.25s ease;
+    will-change: transform;
+  }
+
+  #root:has(> div > aside) main
+    div[class*='rounded-'][class*='p-'][class*='bg-[#493B32]']
+    :not(
+      [class*='relative'],
+      [class*='modal'],
+      [class*='min-h-screen'],
+      [role='alert'],
+      [role='status'],
+      [disabled],
+      [aria-pressed],
+      :has(input:focus, textarea:focus, select:focus),
+      :has(
+        > article[class*='rounded-']:hover,
+        > div[class*='rounded-'][class*='p-']:hover,
+        > li[class*='rounded-']:hover,
+        > ul > li[class*='rounded-']:hover,
+        > a[class*='rounded-']:hover,
+        > button[class*='rounded-']:hover,
+        > div[class*='grid']
+          > :is(div, article, li, a, button)[class*='rounded-']:hover
+      )
+    ) {
+    transition:
+      transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.25s ease;
+    will-change: transform;
+  }
+
+  #root:has(> div > aside) main
+    :is(
+      section[class*='rounded-'],
+      article[class*='rounded-'],
+      div[class*='rounded-'][class*='p-'],
+      li[class*='rounded-'][class*='bg-white'],
+      a[class*='rounded-'][class*='bg-white'],
+      button[class*='rounded-2xl'][class*='p-5'],
+      button[class*='rounded-3xl'][class*='p-5'],
+      .activity-heatmap-card
+    ):not(
+      [class*='text-white'],
+      [class*='relative'],
+      [class*='modal'],
+      [class*='min-h-screen'],
+      [role='alert'],
+      [role='status'],
+      [disabled],
+      [aria-pressed],
+      :has(input:focus, textarea:focus, select:focus),
+      :has(
+        > article[class*='rounded-']:hover,
+        > div[class*='rounded-'][class*='p-']:hover,
+        > li[class*='rounded-']:hover,
+        > ul > li[class*='rounded-']:hover,
+        > a[class*='rounded-']:hover,
+        > button[class*='rounded-']:hover,
+        > div[class*='grid']
+          > :is(div, article, li, a, button)[class*='rounded-']:hover
+      )
+    ):hover {
+    position: relative;
+    z-index: 2;
+    transform: translateY(-3px) scale(1.025);
+    box-shadow: 0 12px 24px rgba(74, 57, 46, 0.12) !important;
+  }
+
+  #root:has(> div > aside) main
+    div[class*='rounded-'][class*='p-'][class*='bg-[#493B32]']
+    :not(
+      [class*='relative'],
+      [class*='modal'],
+      [class*='min-h-screen'],
+      [role='alert'],
+      [role='status'],
+      [disabled],
+      [aria-pressed],
+      :has(input:focus, textarea:focus, select:focus),
+      :has(
+        > article[class*='rounded-'],
+        > div[class*='rounded-'][class*='p-'],
+        > li[class*='rounded-'],
+        > a[class*='rounded-'],
+        > button[class*='rounded-'],
+        > div[class*='grid']
+          > :is(div, article, li, a, button)[class*='rounded-']
+      )
+    ):hover {
+    position: relative;
+    z-index: 2;
+    transform: translateY(-3px) scale(1.025);
+    box-shadow: 0 12px 26px rgba(74, 57, 46, 0.28) !important;
+  }
+}
+
+@media (max-width: 768px) {
+  #root:has(> div > aside) > div > main.app-main
+    > div.min-h-screen:has(> main > section.relative.overflow-hidden)
+    > main {
+    padding: 16px 0;
+  }
+
+  #root:has(> div > aside) > div > main.app-main
+    > div.min-h-screen:has(> main > section.relative.overflow-hidden)
+    > main
+    > header {
+    position: relative;
+    align-items: flex-start;
+    margin-bottom: 24px;
+  }
+
+  #root:has(> div > aside) > div > main.app-main
+    > div.min-h-screen:has(> main > section.relative.overflow-hidden)
+    > main
+    > header
+    > div:first-child {
+    min-width: 0;
+    padding-right: 60px;
+  }
+
+  #root:has(> div > aside) > div > main.app-main
+    > div.min-h-screen:has(> main > section.relative.overflow-hidden)
+    > main
+    > header
+    > div:first-child
+    > h2 {
+    font-size: 1.5rem;
+    line-height: 1.3;
+  }
+
+  #root:has(> div > aside) > div > main.app-main
+    > div.min-h-screen:has(> main > section.relative.overflow-hidden)
+    > main
+    > header
+    > button[aria-label='Open profile settings'] {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+  }
+
+  #root:has(> div > aside) > div > main.app-main
+    > div.min-h-screen:has(> main > section.relative.overflow-hidden)
+    > main
+    > section.relative.overflow-hidden {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 0;
+    margin: 16px 0;
+    padding: 24px 20px;
+    align-items: flex-start;
+  }
+
+  #root:has(> div > aside) > div > main.app-main
+    > div.min-h-screen:has(> main > section.relative.overflow-hidden)
+    > main
+    > section.relative.overflow-hidden
+    > div.relative.z-10 {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  #root:has(> div > aside) > div > main.app-main
+    > div.min-h-screen:has(> main > section.relative.overflow-hidden)
+    > main
+    > section.relative.overflow-hidden
+    > div.relative.z-10
+    > h1 {
+    font-size: clamp(1.75rem, 7vw, 2rem);
+    line-height: 1.15;
+  }
+
+  #root:has(> div > aside) > div > main.app-main
+    > div.min-h-screen:has(> main > section.relative.overflow-hidden)
+    > main
+    > section.relative.overflow-hidden
+    > div.relative.z-10
+    > button {
+    display: inline-flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    white-space: nowrap;
+  }
+
+  .unloop-buddy-launcher {
+    top: auto !important;
+    right: 16px !important;
+    bottom: calc(18px + env(safe-area-inset-bottom)) !important;
+    left: auto !important;
+    width: 48px !important;
+    height: 48px !important;
+  }
+
+  .unloop-buddy-chat {
+    box-sizing: border-box;
+    top: auto !important;
+    right: 12px !important;
+    bottom: calc(76px + env(safe-area-inset-bottom)) !important;
+    left: 12px !important;
+    width: calc(100vw - 24px) !important;
+    max-height: 70dvh;
+  }
+}

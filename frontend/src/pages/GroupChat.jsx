@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { supabase } from '../lib/supabaseClient'
 import ModulePage from '../components/ModulePage'
+import UnLoopLoader from '../components/UnLoopLoader'
 
 const MESSAGE_PAGE_SIZE = 200
 
@@ -220,9 +221,7 @@ function GroupChat() {
   if (isLoading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#F6F2EC]">
-        <p className="font-semibold text-[#687C70]" role="status">
-          Checking your group access...
-        </p>
+        <UnLoopLoader />
       </div>
     )
   }
