@@ -1,6 +1,15 @@
 # UNLOOP
+**Break the Cycle. Reclaim Your Future.**
 
-**UNLOOP** is an intelligent youth wellness and prevention platform focused on early support, personalised guidance, inspiring stories, positive communities, buddy challenges, and healthy habit building.
+UNLOOP is a youth-focused substance-use prevention and recovery support platform designed for young people who are struggling to control or quit harmful habits such as smoking and alcohol consumption.
+
+It provides a safe, supportive, and non-judgmental environment where young people can track their progress, build healthier habits, connect with supportive peers, share recovery experiences, and access personalised guidance and trusted support resources.
+
+UNLOOP aims to encourage early intervention, support individuals throughout their journey towards change, and help young people regain control of their choices and build healthier futures.
+
+## Our Mission
+
+To help young people recognise harmful consumption patterns, find the support they need, and take meaningful steps towards breaking the cycle of substance use.
 
 ## Key Features
 - **Wellbeing Check-Ins:** Private daily mood, energy, focus, and reflection tracking.
